@@ -222,26 +222,51 @@
   border-radius: 20px;
   font-size: 11px;
   font-weight: 700;
+  border: 1px solid transparent; /* Base border, overridden per severity */
 }
 
+/* Severity badges — distinct visual hierarchy */
 .sev1 {
-  color: #fca5a5;
-  background: #450a0a;
+  color: #fecaca;
+  background: #7f1d1d;
+  border-color: #ef4444;
 }
 
 .sev2 {
-  color: #fdba74;
-  background: #431407;
+  color: #fde68a;
+  background: #854d0e;
+  border-color: #f59e0b;
 }
 
 .sev3 {
-  color: #fde68a;
-  background: #422006;
+  color: #fef08a;
+  background: #713f12;
+  border-color: #eab308;
 }
 
 .sev4 {
   color: #86efac;
+  background: #064e3b;
+  border-color: #22c55e;
+}
+
+/* Status badges — keep existing but ensure separation from severity */
+.status-open {
+  color: #fde047;
+  background: #713f12;
+  border-color: #eab308;
+}
+
+.status-acknowledged {
+  color: #7dd3fc;
+  background: #082f49;
+  border-color: #38bdf8;
+}
+
+.status-resolved {
+  color: #86efac;
   background: #052e16;
+  border-color: #22c55e;
 }
 
 .status-open {
