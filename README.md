@@ -354,7 +354,20 @@ Do not commit `.env` files or database credentials to version control.
 
 ## Screenshots
 
-Screenshots of the incident dashboard, incident creation page, incident details, and incident lifecycle will be added here.
+### Incident Dashboard
+![Incident Dashboard](screenshots/Incident%20Dashboard.png)
+
+### Incident Dashboard – Payment API
+![Payment API Incident](screenshots/Incident%20Dashboard%20-%20Payment%20API.png)
+
+### Incident Creation
+![Incident Creation](screenshots/Incident%20Creation%20Screen.png)
+
+### Acknowledged Incident
+![Acknowledged Incident](screenshots/Acknowleged.png)
+
+### Resolved Incident
+![Resolved Incident](screenshots/Resolved.png)
 
 ---
 
