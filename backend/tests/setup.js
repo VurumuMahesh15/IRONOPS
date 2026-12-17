@@ -2,6 +2,7 @@
 const mongoose = require("mongoose");
 const os = require("os");
 const { MongoMemoryServer } = require("mongodb-memory-server");
+const Incident = require("../src/models/Incident");
 
 let mongoServer;
 
@@ -18,6 +19,10 @@ beforeAll(async () => {
     }
   });
 }, 120000);
+
+beforeEach(async () => {
+  await Incident.deleteMany({});
+});
 
 afterAll(async () => {
   await mongoose.disconnect();
