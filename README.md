@@ -369,6 +369,26 @@ Do not commit `.env` files or database credentials to version control.
 ### Resolved Incident
 ![Resolved Incident](screenshots/Resolved.png)
 
+## AI Development Experience – Code0
+
+Code0 was used as an AI-assisted development tool during the development of IRONOPS.
+
+### Development Activities
+
+1. **Project Review:** Used Code0 to review the application structure and identify potential improvements. Independently reviewed the suggestions against the existing implementation.
+
+2. **Backend Testing:** Used Code0 to generate additional edge-case tests for incident API endpoints. Reviewed the generated tests and corrected expectations that did not match actual API behavior.
+
+3. **Validation and Error Handling:** Used Code0 to examine request validation, malformed inputs, and error-handling scenarios. Verified the behavior using Jest and Supertest.
+
+4. **Debugging:** Used Code0 assistance to investigate failing test cases. Checked the route middleware, validation schemas, and service logic before making corrections.
+
+5. **Test Verification:** Ran the complete backend test suite after corrections and verified that all 107 tests passed.
+
+### Outcome
+
+Code0 helped accelerate test development and review. All generated tests and suggested changes were independently examined and validated against the application.
+
 ---
 
 **IRONOPS – Incident Management System**
