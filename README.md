@@ -11,8 +11,8 @@ It provides a centralized dashboard for monitoring incidents, filtering by sever
 - **Severity Classification:** SEV1, SEV2, SEV3, and SEV4.
 - **Incident Lifecycle:** Manage incidents through OPEN, ACKNOWLEDGED, and RESOLVED states.
 - **Acknowledgement:** Record who acknowledged an incident.
-- **Investigation Notes:** Add notes to incidents during investigation.
-- **Resolution Tracking:** Record a resolution summary and resolution timestamp.
+- **Investigation Notes:** Add notes during incident investigation.
+- **Resolution Tracking:** Record a resolution summary and timestamp.
 - **Filtering:** Filter incidents by status and severity.
 - **Conflict Handling:** Prevent duplicate acknowledgements and invalid state transitions.
 - **Validation and Error Handling:** Validate requests and return structured API errors.
@@ -43,59 +43,42 @@ It provides a centralized dashboard for monitoring incidents, filtering by sever
 ## Project Structure
 
 ```text
-incident-management-system/
-│
+IRONOPS/
 ├── backend/
 │   ├── src/
 │   │   ├── config/
-│   │   │   └── db.js
 │   │   ├── controllers/
-│   │   │   └── incidentController.js
 │   │   ├── middleware/
-│   │   │   ├── errorHandler.js
-│   │   │   ├── notFoundHandler.js
-│   │   │   ├── validateIncident.js
-│   │   │   └── validateRequest.js
 │   │   ├── models/
-│   │   │   └── Incident.js
 │   │   ├── routes/
-│   │   │   └── incidentRoutes.js
 │   │   ├── services/
-│   │   │   └── incidentService.js
 │   │   ├── utils/
-│   │   │   └── AppError.js
 │   │   ├── validators/
-│   │   │   └── incidentValidator.js
 │   │   └── app.js
 │   ├── tests/
 │   ├── .env.example
 │   ├── jest.config.js
 │   ├── package.json
 │   └── server.js
-│
 ├── frontend/
 │   ├── src/
 │   │   ├── api/
-│   │   │   └── incidentApi.js
 │   │   ├── pages/
-│   │   │   ├── CreateIncidentPage.jsx
-│   │   │   ├── IncidentDetailPage.jsx
-│   │   │   └── IncidentListPage.jsx
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── .env.example
 │   └── package.json
-│
 └── README.md
 ```
 
 ## Prerequisites
 
-Make sure you have the following installed:
+Install the following before running the application:
 
-- Node.js and npm
+- Node.js (version 20 or later)
+- npm
 - MongoDB running locally or an accessible MongoDB instance
 - Git
 
@@ -104,11 +87,11 @@ Make sure you have the following installed:
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd incident-management-system
+git clone https://github.com/VurumuMahesh15/IRONOPS.git
+cd IRONOPS
 ```
 
-### 2. Configure the backend
+### 2. Configure and run the backend
 
 ```bash
 cd backend
@@ -123,7 +106,7 @@ MONGO_URI=mongodb://127.0.0.1:27017/incident_management
 PORT=5001
 ```
 
-Make sure MongoDB is running before starting the backend.
+Make sure MongoDB is running.
 
 Start the backend:
 
@@ -131,7 +114,7 @@ Start the backend:
 npm start
 ```
 
-The backend will run at:
+The backend runs at:
 
 `http://localhost:5001`
 
@@ -139,9 +122,9 @@ API base URL:
 
 `http://localhost:5001/api`
 
-### 3. Configure the frontend
+### 3. Configure and run the frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd frontend
@@ -161,7 +144,7 @@ Start the frontend:
 npm run dev
 ```
 
-Open the local Vite URL shown in your terminal, usually:
+Open the Vite URL displayed in the terminal, usually:
 
 `http://localhost:5173`
 
@@ -169,9 +152,9 @@ Open the local Vite URL shown in your terminal, usually:
 
 Base URL:
 
-`http://localhost:5001/api/incidents`
+`http://localhost:5001/api`
 
-All successful API responses use the following structure:
+Successful API responses use the following structure:
 
 ```json
 {
@@ -219,7 +202,7 @@ GET /incidents?status=OPEN&severity=SEV1
 
 **GET** `/incidents/:id`
 
-Returns the incident details, investigation notes, and lifecycle information.
+Returns incident details, investigation notes, and lifecycle information.
 
 ### 4. Acknowledge an Incident
 
@@ -283,7 +266,7 @@ Only ACKNOWLEDGED incidents can be resolved.
       RESOLVED
 ```
 
-The backend enforces valid state transitions using conditional database updates. This prevents concurrent requests from successfully performing the same state transition more than once.
+The backend enforces valid state transitions using conditional database updates to prevent duplicate concurrent state transitions.
 
 ## Data Model
 
@@ -315,7 +298,7 @@ cd backend
 npm test -- --runInBand
 ```
 
-The backend test suite has passed **70 automated tests**, covering the 58-case matrix plus additional field-level cases and supporting middleware checks.
+**Latest verified result: 107 tests passed.**
 
 Run frontend lint:
 
@@ -333,7 +316,7 @@ npm run build
 
 ## Error Handling
 
-The API provides consistent error responses.
+The API provides structured error responses.
 
 Example validation error:
 
@@ -368,6 +351,10 @@ Frontend (`frontend/.env`):
 - `VITE_API_URL` – Backend API base URL.
 
 Do not commit `.env` files or database credentials to version control.
+
+## Screenshots
+
+Screenshots of the incident dashboard, incident creation page, incident details, and incident lifecycle will be added here.
 
 ---
 
